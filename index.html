@@ -3,134 +3,276 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BizPilot | Business Dashboard</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BizPilot | Business Suite</title>
 <style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#172033;--muted:#778197;--blue:#4266dc;--line:#e9edf4}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
-header{background:#111d36;color:white;padding:25px}
-header h1{margin:0;font-size:27px}
-header p{color:#b9c5d9}
-main{max-width:1000px;margin:auto;padding:20px}
-.card{background:white;padding:20px;border-radius:16px;margin:14px 0;box-shadow:0 3px 15px #1720330c}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.stat{background:#eef3ff;padding:17px;border-radius:12px}
-.stat strong{font-size:24px;display:block;margin-top:8px}
-input,button,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #dce2ed;border-radius:9px;font-size:15px}
-button{background:#254fbe;color:white;border:0;font-weight:bold;cursor:pointer}
-button.secondary{background:#e9efff;color:#254fbe}
-h2{font-size:19px}
-nav{display:flex;gap:8px;flex-wrap:wrap}
-nav button{width:auto}
-.result{font-size:25px;font-weight:bold;color:#254fbe}
-.item{padding:12px;border-bottom:1px solid #eee}
-footer{text-align:center;padding:25px;color:#778}
-@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px Arial,sans-serif}
+header{background:#111b31;color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center}
+header h1{margin:0;font-size:25px;letter-spacing:-1px}
+header span{color:#aab8d4}
+.layout{display:flex;max-width:1400px;margin:auto;min-height:90vh}
+aside{width:215px;padding:22px 14px;flex-shrink:0}
+aside button{background:transparent;color:#526078;text-align:left;margin:3px 0}
+aside button.active,aside button:hover{background:#e5ebff;color:#3157c5}
+main{padding:26px;width:100%;min-width:0}
+button{border:0;border-radius:9px;padding:12px;cursor:pointer;font-weight:600}
+.primary{background:var(--blue);color:white}
+nav button{width:100%;text-align:left}
+h2{font-size:23px;margin:4px 0 8px}
+h3{margin:0 0 16px}
+p{color:var(--muted);line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:22px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:19px;margin-bottom:15px;min-width:0}
+.stat small{color:var(--muted)}
+.stat strong{display:block;font-size:25px;margin:12px 0 5px}
+.positive{color:#15976d}
+input,textarea,select{width:100%;padding:13px;border:1px solid var(--line);border-radius:9px;margin:7px 0 13px;font:inherit}
+label{font-weight:600}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.section{display:none}
+.section.active{display:block}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:12px 7px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:12px}
+.item{padding:13px 0;border-bottom:1px solid var(--line)}
+.bar{height:12px;background:#e9edfa;border-radius:20px;overflow:hidden;margin:13px 0}
+.bar span{display:block;height:100%;background:var(--blue);border-radius:20px}
+.result{font-size:25px;font-weight:bold;color:var(--blue)}
+.muted{color:var(--muted)}
+footer{text-align:center;padding:30px;color:var(--muted)}
+@media(max-width:750px){
+.layout{display:block}
+aside{width:100%;display:flex;overflow:auto;padding:10px;gap:5px}
+aside button{white-space:nowrap;width:auto}
+main{padding:15px}
+.grid{grid-template-columns:1fr 1fr}
+.formgrid{grid-template-columns:1fr}
+}
+@media(max-width:390px){.grid{grid-template-columns:1fr 1fr}.stat strong{font-size:20px}}
 </style>
 </head>
 <body>
 <header>
-<h1>✦ BizPilot</h1>
-<p>Manage smarter. Grow faster.</p>
+<div><h1>✦ BizPilot</h1><span>Business Management Suite</span></div>
+<span>Workspace · 2026</span>
 </header>
-<main>
+<div class="layout">
+<aside>
 <nav>
-<button onclick="show('dashboard')">Dashboard</button>
-<button onclick="show('calculator')">Calculator</button>
-<button onclick="show('marketing')">Marketing</button>
-<button onclick="show('customers')">Customers</button>
+<button class="active" onclick="go('dashboard',this)">◫ Dashboard</button>
+<button onclick="go('finance',this)">↗ Finances</button>
+<button onclick="go('expenses',this)">▤ Expenses</button>
+<button onclick="go('customers',this)">♙ Customers</button>
+<button onclick="go('marketing',this)">✧ Marketing</button>
+<button onclick="go('calculator',this)">⊞ Calculator</button>
+<button onclick="go('assistant',this)">✦ AI Assistant</button>
+<button onclick="go('settings',this)">⚙ Settings</button>
 </nav>
-
-<section id="dashboard">
-<div class="card">
-<h2>Welcome to BizPilot</h2>
-<p>Your business overview at a glance.</p>
-<div class="stats">
-<div class="stat">Revenue<strong id="revenue">₹0</strong></div>
-<div class="stat">Expenses<strong id="expenses">₹0</strong></div>
-<div class="stat">Profit<strong id="profit">₹0</strong></div>
-<div class="stat">Customers<strong id="count">0</strong></div>
+</aside>
+<main>
+<section id="dashboard" class="section active">
+<h2>Business overview</h2>
+<p>Your business performance at a glance.</p>
+<div class="grid">
+<div class="card stat"><small>Total Revenue</small><strong id="rev">₹0</strong><span class="muted">Recorded income</span></div>
+<div class="card stat"><small>Total Expenses</small><strong id="exp">₹0</strong><span class="muted">Recorded spending</span></div>
+<div class="card stat"><small>Net Profit</small><strong id="profit">₹0</strong><span class="positive">Income minus expenses</span></div>
+<div class="card stat"><small>Customers</small><strong id="cust">0</strong><span class="muted">Saved contacts</span></div>
 </div>
+<div class="card">
+<h3>Financial performance</h3>
+<div id="chart" class="muted">Add financial records to see your performance.</div>
 </div>
 <div class="card">
-<h2>Getting started</h2>
-<p>Use the calculator to record business figures and the customer tracker to organise contacts.</p>
-</div>
-</section>
-
-<section id="calculator" hidden>
-<div class="card">
-<h2>Revenue & Profit Calculator</h2>
-<label>Total revenue (₹)</label>
-<input id="r" type="number" min="0" placeholder="Enter revenue">
-<label>Total expenses (₹)</label>
-<input id="e" type="number" min="0" placeholder="Enter expenses">
-<button onclick="calculate()">Calculate profit</button>
-<p class="result" id="answer">₹0</p>
+<h3>Recent activity</h3>
+<div id="recent" class="muted">Your recent records will appear here.</div>
 </div>
 </section>
 
-<section id="marketing" hidden>
+<section id="finance" class="section">
+<h2>Financial management</h2>
+<p>Record business income and monitor profitability.</p>
 <div class="card">
-<h2>Marketing Planner</h2>
-<input id="campaign" placeholder="Campaign name">
-<textarea id="idea" placeholder="Write your marketing idea"></textarea>
-<button onclick="addCampaign()">Save campaign</button>
-<div id="campaigns"></div>
+<h3>Add income</h3>
+<label>Description</label><input id="incomeName" placeholder="e.g. Client payment">
+<label>Amount (₹)</label><input id="incomeAmount" type="number" min="0" placeholder="Amount">
+<button class="primary" onclick="add('income')">Save income</button>
+</div>
+<div class="card"><h3>Income records</h3><div id="incomeList"></div></div>
+</section>
+
+<section id="expenses" class="section">
+<h2>Expense manager</h2>
+<p>Keep track of business spending.</p>
+<div class="card">
+<h3>Add expense</h3>
+<label>Expense description</label><input id="expenseName" placeholder="e.g. Advertising">
+<label>Amount (₹)</label><input id="expenseAmount" type="number" min="0" placeholder="Amount">
+<button class="primary" onclick="add('expense')">Save expense</button>
+</div>
+<div class="card"><h3>Expense records</h3><div id="expenseList"></div></div>
+</section>
+
+<section id="customers" class="section">
+<h2>Customer relationship manager</h2>
+<p>Organise your customer contacts.</p>
+<div class="card">
+<h3>New customer</h3>
+<input id="customerName" placeholder="Customer name">
+<input id="customerContact" placeholder="Email or phone">
+<button class="primary" onclick="addCustomer()">Add customer</button>
+</div>
+<div class="card"><h3>Customer directory</h3><div id="customerList"></div></div>
+</section>
+
+<section id="marketing" class="section">
+<h2>Marketing studio</h2>
+<p>Organise campaigns and content ideas.</p>
+<div class="card">
+<h3>New campaign</h3>
+<input id="campaignName" placeholder="Campaign name">
+<textarea id="campaignIdea" placeholder="Describe your campaign idea"></textarea>
+<button class="primary" onclick="addCampaign()">Save campaign</button>
+</div>
+<div class="card"><h3>Campaign planner</h3><div id="campaignList"></div></div>
+</section>
+
+<section id="calculator" class="section">
+<h2>Business calculator</h2>
+<div class="card">
+<h3>Profit and margin calculator</h3>
+<label>Revenue (₹)</label><input id="calcRevenue" type="number" min="0" placeholder="Revenue">
+<label>Expenses (₹)</label><input id="calcExpenses" type="number" min="0" placeholder="Expenses">
+<button class="primary" onclick="calc()">Calculate</button>
+<p id="calcResult" class="result">₹0</p>
+<div id="margin" class="muted"></div>
+</div>
+<div class="card">
+<h3>Commission calculator</h3>
+<label>Deal value (₹)</label><input id="deal" type="number" min="0" placeholder="Deal value">
+<label>Commission (%)</label><input id="rate" type="number" min="0" max="100" placeholder="Commission rate">
+<button class="primary" onclick="commission()">Calculate commission</button>
+<p id="commissionResult" class="result">₹0</p>
 </div>
 </section>
 
-<section id="customers" hidden>
+<section id="assistant" class="section">
+<h2>AI business assistant</h2>
+<p>Your workspace for business thinking and planning.</p>
 <div class="card">
-<h2>Customer Tracker</h2>
-<input id="customer" placeholder="Customer name">
-<input id="contact" placeholder="Contact details">
-<button onclick="addCustomer()">Add customer</button>
-<div id="customerList"></div>
+<h3>Ask a business question</h3>
+<textarea id="question" placeholder="e.g. How can I attract more customers?"></textarea>
+<button class="primary" onclick="ask()">Prepare question</button>
+<div id="answer" class="item">Your business question will be prepared here.</div>
+<p class="muted">This version prepares prompts for an AI service. Live AI responses require a secure API integration.</p>
+</div>
+</section>
+
+<section id="settings" class="section">
+<h2>Workspace settings</h2>
+<div class="card">
+<h3>Business profile</h3>
+<label>Business name</label><input id="businessName" placeholder="Your business name">
+<label>Business category</label><input id="businessCategory" placeholder="e.g. Retail, Consulting">
+<button class="primary" onclick="saveProfile()">Save profile</button>
+<div id="profileStatus" class="muted"></div>
+</div>
+<div class="card">
+<h3>Data management</h3>
+<p>Your records are stored in this browser on this device.</p>
+<button onclick="exportData()">Export backup (JSON)</button>
 </div>
 </section>
 </main>
-<footer>BizPilot © 2026 | Built for smarter business management</footer>
-
+</div>
+<footer>BizPilot © 2026 · Built for smarter business management</footer>
 <script>
-let revenue=0,expenses=0,customers=0;
-function show(id){
-document.querySelectorAll('main section').forEach(s=>s.hidden=true);
-document.getElementById(id).hidden=false;
+const load=(k)=>JSON.parse(localStorage.getItem('biz_'+k)||'[]');
+const save=(k,v)=>localStorage.setItem('biz_'+k,JSON.stringify(v));
+const money=n=>'₹'+Number(n).toLocaleString('en-IN');
+function go(id,btn){
+document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+btn.classList.add('active');
 }
-function calculate(){
-revenue=Math.max(0,Number(document.getElementById('r').value)||0);
-expenses=Math.max(0,Number(document.getElementById('e').value)||0);
-let p=revenue-expenses;
-document.getElementById('answer').textContent='Profit: ₹'+p.toLocaleString('en-IN');
-document.getElementById('revenue').textContent='₹'+revenue.toLocaleString('en-IN');
-document.getElementById('expenses').textContent='₹'+expenses.toLocaleString('en-IN');
-document.getElementById('profit').textContent='₹'+p.toLocaleString('en-IN');
-}
-function addCampaign(){
-let name=document.getElementById('campaign').value.trim();
-let idea=document.getElementById('idea').value.trim();
-if(!name||!idea)return alert('Enter campaign name and idea');
-let div=document.createElement('div');
-div.className='item';
-div.textContent=name+' — '+idea;
-document.getElementById('campaigns').appendChild(div);
-document.getElementById('campaign').value='';
-document.getElementById('idea').value='';
+function add(type){
+let name=document.getElementById(type==='income'?'incomeName':'expenseName').value.trim();
+let amount=Number(document.getElementById(type==='income'?'incomeAmount':'expenseAmount').value);
+if(!name||!Number.isFinite(amount)||amount<=0)return alert('Enter a description and a positive amount.');
+let arr=load(type);arr.push({name,amount,date:new Date().toLocaleDateString()});save(type,arr);
+document.getElementById(type==='income'?'incomeName':'expenseName').value='';
+document.getElementById(type==='income'?'incomeAmount':'expenseAmount').value='';
+render();
 }
 function addCustomer(){
-let name=document.getElementById('customer').value.trim();
-let contact=document.getElementById('contact').value.trim();
-if(!name)return alert('Enter customer name');
-let div=document.createElement('div');
-div.className='item';
-div.textContent=name+(contact?' — '+contact:'');
-document.getElementById('customerList').appendChild(div);
-customers++;
-document.getElementById('count').textContent=customers;
-document.getElementById('customer').value='';
-document.getElementById('contact').value='';
+let name=document.getElementById('customerName').value.trim();
+let contact=document.getElementById('customerContact').value.trim();
+if(!name)return alert('Enter customer name.');
+let a=load('customers');a.push({name,contact});save('customers',a);
+document.getElementById('customerName').value='';
+document.getElementById('customerContact').value='';
+render();
 }
+function addCampaign(){
+let name=document.getElementById('campaignName').value.trim();
+let idea=document.getElementById('campaignIdea').value.trim();
+if(!name||!idea)return alert('Enter campaign name and idea.');
+let a=load('campaigns');a.push({name,idea});save('campaigns',a);
+document.getElementById('campaignName').value='';
+document.getElementById('campaignIdea').value='';
+render();
+}
+function calc(){
+let r=Math.max(0,Number(document.getElementById('calcRevenue').value)||0);
+let e=Math.max(0,Number(document.getElementById('calcExpenses').value)||0);
+let p=r-e;
+document.getElementById('calcResult').textContent='Profit: '+money(p);
+document.getElementById('margin').textContent='Profit margin: '+(r?(p/r*100).toFixed(2):0)+'%';
+}
+function commission(){
+let d=Math.max(0,Number(document.getElementById('deal').value)||0);
+let rate=Math.max(0,Math.min(100,Number(document.getElementById('rate').value)||0));
+document.getElementById('commissionResult').textContent=money(d*rate/100);
+}
+function ask(){
+let q=document.getElementById('question').value.trim();
+if(!q)return alert('Enter your business question.');
+document.getElementById('answer').textContent='AI prompt prepared: '+q+' — Consider your target customers, budget, competition and measurable goals. Connect a secure AI service for generated answers.';
+}
+function saveProfile(){
+save('profile',{name:document.getElementById('businessName').value,category:document.getElementById('businessCategory').value});
+document.getElementById('profileStatus').textContent='Profile saved on this device.';
+}
+function list(id,arr,fn){
+document.getElementById(id).innerHTML=arr.length?arr.map(x=>'<div class="item">'+fn(x)+'</div>').join(''):'No records yet.';
+}
+function render(){
+let inc=load('income'),ex=load('expense'),cus=load('customers');
+let total=a=>a.reduce((s,x)=>s+x.amount,0);
+let r=total(inc),e=total(ex);
+document.getElementById('rev').textContent=money(r);
+document.getElementById('exp').textContent=money(e);
+document.getElementById('profit').textContent=money(r-e);
+document.getElementById('cust').textContent=cus.length;
+list('incomeList',inc,x=>x.name+' · '+money(x.amount)+' · '+x.date);
+list('expenseList',ex,x=>x.name+' · '+money(x.amount)+' · '+x.date);
+list('customerList',cus,x=>x.name+' · '+x.contact);
+list('campaignList',load('campaigns'),x=>'<b>'+escapeHtml(x.name)+'</b><br>'+escapeHtml(x.idea));
+let recent=[...inc.map(x=>({...x,type:'Income'})),...ex.map(x=>({...x,type:'Expense'}))].slice(-5).reverse();
+list('recent',recent,x=>x.type+' · '+escapeHtml(x.name)+' · '+money(x.amount));
+let max=Math.max(r,e,1);
+document.getElementById('chart').innerHTML='Revenue: '+money(r)+'<div class="bar"><span style="width:'+(r/max*100)+'%"></span></div>Expenses: '+money(e)+'<div class="bar"><span style="width:'+(e/max*100)+'%"></span></div>';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function exportData(){
+let data={income:load('income'),expense:load('expense'),customers:load('customers'),campaigns:load('campaigns'),profile:load('profile')};
+let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+a.href=u;a.download='bizpilot-backup.json';a.click();URL.revokeObjectURL(u);
+}
+render();
 </script>
 </body>
 </html>
