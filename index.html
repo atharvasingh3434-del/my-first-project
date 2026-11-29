@@ -274,5 +274,17 @@ a.href=u;a.download='bizpilot-backup.json';a.click();URL.revokeObjectURL(u);
 }
 render();
 </script>
+</<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://ojynpmmjnujluwsoteag.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_XHO4vF9dLxSH00zv1oqxiQ_HVwG68LD";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+console.log("BizPilot Supabase connected!");
 </body>
 </html>
