@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BizPilot | Business Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
+header{background:#111d36;color:white;padding:25px}
+header h1{margin:0;font-size:27px}
+header p{color:#b9c5d9}
+main{max-width:1000px;margin:auto;padding:20px}
+.card{background:white;padding:20px;border-radius:16px;margin:14px 0;box-shadow:0 3px 15px #1720330c}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{background:#eef3ff;padding:17px;border-radius:12px}
+.stat strong{font-size:24px;display:block;margin-top:8px}
+input,button,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #dce2ed;border-radius:9px;font-size:15px}
+button{background:#254fbe;color:white;border:0;font-weight:bold;cursor:pointer}
+button.secondary{background:#e9efff;color:#254fbe}
+h2{font-size:19px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button{width:auto}
+.result{font-size:25px;font-weight:bold;color:#254fbe}
+.item{padding:12px;border-bottom:1px solid #eee}
+footer{text-align:center;padding:25px;color:#778}
+@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<h1>✦ BizPilot</h1>
+<p>Manage smarter. Grow faster.</p>
+</header>
+<main>
+<nav>
+<button onclick="show('dashboard')">Dashboard</button>
+<button onclick="show('calculator')">Calculator</button>
+<button onclick="show('marketing')">Marketing</button>
+<button onclick="show('customers')">Customers</button>
+</nav>
+
+<section id="dashboard">
+<div class="card">
+<h2>Welcome to BizPilot</h2>
+<p>Your business overview at a glance.</p>
+<div class="stats">
+<div class="stat">Revenue<strong id="revenue">₹0</strong></div>
+<div class="stat">Expenses<strong id="expenses">₹0</strong></div>
+<div class="stat">Profit<strong id="profit">₹0</strong></div>
+<div class="stat">Customers<strong id="count">0</strong></div>
+</div>
+</div>
+<div class="card">
+<h2>Getting started</h2>
+<p>Use the calculator to record business figures and the customer tracker to organise contacts.</p>
+</div>
+</section>
+
+<section id="calculator" hidden>
+<div class="card">
+<h2>Revenue & Profit Calculator</h2>
+<label>Total revenue (₹)</label>
+<input id="r" type="number" min="0" placeholder="Enter revenue">
+<label>Total expenses (₹)</label>
+<input id="e" type="number" min="0" placeholder="Enter expenses">
+<button onclick="calculate()">Calculate profit</button>
+<p class="result" id="answer">₹0</p>
+</div>
+</section>
+
+<section id="marketing" hidden>
+<div class="card">
+<h2>Marketing Planner</h2>
+<input id="campaign" placeholder="Campaign name">
+<textarea id="idea" placeholder="Write your marketing idea"></textarea>
+<button onclick="addCampaign()">Save campaign</button>
+<div id="campaigns"></div>
+</div>
+</section>
+
+<section id="customers" hidden>
+<div class="card">
+<h2>Customer Tracker</h2>
+<input id="customer" placeholder="Customer name">
+<input id="contact" placeholder="Contact details">
+<button onclick="addCustomer()">Add customer</button>
+<div id="customerList"></div>
+</div>
+</section>
+</main>
+<footer>BizPilot © 2026 | Built for smarter business management</footer>
+
+<script>
+let revenue=0,expenses=0,customers=0;
+function show(id){
+document.querySelectorAll('main section').forEach(s=>s.hidden=true);
+document.getElementById(id).hidden=false;
+}
+function calculate(){
+revenue=Math.max(0,Number(document.getElementById('r').value)||0);
+expenses=Math.max(0,Number(document.getElementById('e').value)||0);
+let p=revenue-expenses;
+document.getElementById('answer').textContent='Profit: ₹'+p.toLocaleString('en-IN');
+document.getElementById('revenue').textContent='₹'+revenue.toLocaleString('en-IN');
+document.getElementById('expenses').textContent='₹'+expenses.toLocaleString('en-IN');
+document.getElementById('profit').textContent='₹'+p.toLocaleString('en-IN');
+}
+function addCampaign(){
+let name=document.getElementById('campaign').value.trim();
+let idea=document.getElementById('idea').value.trim();
+if(!name||!idea)return alert('Enter campaign name and idea');
+let div=document.createElement('div');
+div.className='item';
+div.textContent=name+' — '+idea;
+document.getElementById('campaigns').appendChild(div);
+document.getElementById('campaign').value='';
+document.getElementById('idea').value='';
+}
+function addCustomer(){
+let name=document.getElementById('customer').value.trim();
+let contact=document.getElementById('contact').value.trim();
+if(!name)return alert('Enter customer name');
+let div=document.createElement('div');
+div.className='item';
+div.textContent=name+(contact?' — '+contact:'');
+document.getElementById('customerList').appendChild(div);
+customers++;
+document.getElementById('count').textContent=customers;
+document.getElementById('customer').value='';
+document.getElementById('contact').value='';
+}
+</script>
+</body>
+</html>
